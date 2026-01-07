@@ -1,29 +1,23 @@
-/*
- * Copyright Dansk Bibliotekscenter a/s. Licensed under GPLv3
- * See license text in LICENSE.txt or at https://opensource.dbc.dk/licenses/gpl-3.0/
- */
-
 package dk.dbc.invariant;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * InvariantUtil unit tests
- *
  * The test methods of this class uses the following naming convention:
- *
  *  unitOfWork_stateUnderTest_expectedBehavior
  */
 public class InvariantUtilTest {
     private final String parameterName = "name";
     private final long lower_bound = 0;
 
-    @Test(expected = NullPointerException.class)
+    @Test
     public void checkNotNullOrThrow_objectArgIsNull_throws() {
-        InvariantUtil.checkNotNullOrThrow(null, parameterName);
+        assertThrows(NullPointerException.class, () -> InvariantUtil.checkNotNullOrThrow(null, parameterName));
     }
 
     @Test
@@ -33,14 +27,14 @@ public class InvariantUtilTest {
         assertThat(returnedObject, is(object));
     }
 
-    @Test(expected = NullPointerException.class)
+    @Test
     public void checkNotNullNotEmptyOrThrow_stringObjectArgIsNull_throws() {
-        InvariantUtil.checkNotNullNotEmptyOrThrow(null, parameterName);
+        assertThrows(NullPointerException.class, () -> InvariantUtil.checkNotNullNotEmptyOrThrow(null, parameterName));
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void checkNotNullNotEmptyOrThrow_stringObjectArgIsEmpty_throws() {
-        InvariantUtil.checkNotNullNotEmptyOrThrow("", parameterName);
+        assertThrows(IllegalArgumentException.class, () -> InvariantUtil.checkNotNullNotEmptyOrThrow("", parameterName));
     }
 
     @Test
@@ -50,9 +44,9 @@ public class InvariantUtilTest {
         assertThat(returnedObject, is(object));
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void checkLowerBoundOrThrow_valueArgIsLessThan_throws() {
-        InvariantUtil.checkLowerBoundOrThrow(-42, parameterName, lower_bound);
+        assertThrows(IllegalArgumentException.class, () -> InvariantUtil.checkLowerBoundOrThrow(-42, parameterName, lower_bound));
     }
 
     @Test
@@ -66,9 +60,9 @@ public class InvariantUtilTest {
         assertThat(InvariantUtil.checkLowerBoundOrThrow(expectedValue, parameterName, lower_bound), is(expectedValue));
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void checkIntLowerBoundOrThrow_valueArgIsLessThan_throws() {
-        InvariantUtil.checkIntLowerBoundOrThrow(-42, parameterName, 0);
+        assertThrows(IllegalArgumentException.class, () -> InvariantUtil.checkIntLowerBoundOrThrow(-42, parameterName, 0));
     }
 
     @Test
